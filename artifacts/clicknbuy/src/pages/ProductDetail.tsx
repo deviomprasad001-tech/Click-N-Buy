@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -95,7 +96,7 @@ export default function ProductDetail() {
             {product.name}
           </h1>
           <div className="text-3xl font-bold text-primary mb-4" data-testid="text-price">
-            ${product.price.toFixed(2)}
+            {formatPrice(product.price)}
           </div>
 
           <p className="text-muted-foreground leading-relaxed mb-6" data-testid="text-description">

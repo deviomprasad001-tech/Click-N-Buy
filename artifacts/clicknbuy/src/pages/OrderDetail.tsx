@@ -5,6 +5,7 @@ import { useAuth } from "@workspace/replit-auth-web";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
+import { formatPrice } from "@/lib/currency";
 
 const statusColors: Record<string, string> = {
   PENDING: "bg-yellow-100 text-yellow-700 border-yellow-200",
@@ -127,11 +128,11 @@ export default function OrderDetail() {
                 {item.product.name}
               </div>
               <div className="text-xs text-muted-foreground">
-                ${item.price.toFixed(2)} x {item.quantity}
+                {formatPrice(item.price)} x {item.quantity}
               </div>
             </div>
             <div className="font-semibold text-sm shrink-0" data-testid={`text-item-total-${item.id}`}>
-              ${(item.price * item.quantity).toFixed(2)}
+              {formatPrice(item.price * item.quantity)}
             </div>
           </div>
         ))}
@@ -140,7 +141,7 @@ export default function OrderDetail() {
       <Separator className="mb-4" />
       <div className="flex justify-between text-lg font-bold">
         <span>Total</span>
-        <span className="text-primary" data-testid="text-order-total">${order.totalAmount.toFixed(2)}</span>
+        <span className="text-primary" data-testid="text-order-total">{formatPrice(order.totalAmount)}</span>
       </div>
     </main>
   );

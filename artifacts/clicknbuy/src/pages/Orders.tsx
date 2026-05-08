@@ -5,6 +5,7 @@ import { useAuth } from "@workspace/replit-auth-web";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatPrice } from "@/lib/currency";
 
 const statusColors: Record<string, string> = {
   PENDING: "bg-yellow-100 text-yellow-700 border-yellow-200",
@@ -82,7 +83,7 @@ export default function Orders() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="font-bold text-primary" data-testid={`text-order-total-${order.id}`}>
-                  ${order.totalAmount.toFixed(2)}
+                  {formatPrice(order.totalAmount)}
                 </span>
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </div>

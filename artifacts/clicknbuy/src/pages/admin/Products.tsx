@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -116,7 +117,7 @@ export default function AdminProducts() {
                     <Badge variant="secondary" className="text-xs">{product.category}</Badge>
                   </td>
                   <td className="py-3 px-4 font-semibold text-primary" data-testid={`text-price-${product.id}`}>
-                    ${product.price.toFixed(2)}
+                    {formatPrice(product.price)}
                   </td>
                   <td className="py-3 px-4 hidden md:table-cell">
                     <span className={product.stock === 0 ? "text-destructive" : product.stock <= 5 ? "text-orange-500" : "text-green-600"}>

@@ -4,6 +4,7 @@ import { useGetAdminStats } from "@workspace/api-client-react";
 import { useAuth } from "@workspace/replit-auth-web";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatPrice } from "@/lib/currency";
 
 const statusColors: Record<string, string> = {
   PENDING: "bg-yellow-100 text-yellow-700",
@@ -29,7 +30,7 @@ export default function AdminDashboard() {
   }
 
   const statCards = [
-    { label: "Total Revenue", value: stats ? `$${stats.totalRevenue.toFixed(2)}` : "—", icon: TrendingUp, color: "text-green-600" },
+    { label: "Total Revenue", value: stats ? formatPrice(stats.totalRevenue) : "—", icon: TrendingUp, color: "text-green-600" },
     { label: "Total Orders", value: stats?.totalOrders ?? "—", icon: ShoppingBag, color: "text-blue-600" },
     { label: "Total Products", value: stats?.totalProducts ?? "—", icon: Package, color: "text-primary" },
     { label: "Total Users", value: stats?.totalUsers ?? "—", icon: Users, color: "text-purple-600" },
@@ -143,7 +144,7 @@ export default function AdminDashboard() {
                     <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${statusColors[order.status] ?? ""}`}>
                       {order.status}
                     </span>
-                    <span className="font-semibold text-primary">${order.totalAmount.toFixed(2)}</span>
+                    <span className="font-semibold text-primary">{formatPrice(order.totalAmount)}</span>
                   </div>
                 </div>
               ))}

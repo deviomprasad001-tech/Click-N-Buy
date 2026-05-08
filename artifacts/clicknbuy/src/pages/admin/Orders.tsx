@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 
 const statusColors: Record<string, string> = {
   PENDING: "bg-yellow-100 text-yellow-700",
@@ -114,7 +115,7 @@ export default function AdminOrders() {
                     <td className="py-3 px-4 text-muted-foreground hidden md:table-cell">
                       {order.orderItems.length} item{order.orderItems.length !== 1 ? "s" : ""}
                     </td>
-                    <td className="py-3 px-4 font-semibold text-primary">${order.totalAmount.toFixed(2)}</td>
+                    <td className="py-3 px-4 font-semibold text-primary">{formatPrice(order.totalAmount)}</td>
                     <td className="py-3 px-4">
                       <Select
                         value={order.status}

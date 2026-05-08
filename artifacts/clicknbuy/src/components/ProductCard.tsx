@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 
 interface Product {
   id: number;
@@ -88,7 +89,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </p>
           <div className="mt-3 flex items-center justify-between gap-2">
             <span className="text-lg font-bold text-primary" data-testid={`text-price-${product.id}`}>
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             <Button
               size="sm"

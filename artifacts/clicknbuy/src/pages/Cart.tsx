@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 
 export default function Cart() {
   const [, setLocation] = useLocation();
@@ -118,7 +119,7 @@ export default function Cart() {
                 </button>
               </div>
               <span className="text-primary font-bold text-sm" data-testid={`text-cart-price-${item.id}`}>
-                ${item.product.price.toFixed(2)}
+                {formatPrice(item.product.price)}
               </span>
               <div className="flex items-center gap-2 mt-1">
                 <div className="flex items-center border border-border rounded-lg overflow-hidden">
@@ -147,7 +148,7 @@ export default function Cart() {
                   </Button>
                 </div>
                 <span className="text-sm text-muted-foreground">
-                  = ${(item.product.price * item.quantity).toFixed(2)}
+                  = {formatPrice(item.product.price * item.quantity)}
                 </span>
               </div>
             </div>
@@ -161,7 +162,7 @@ export default function Cart() {
       <div className="space-y-2 mb-6">
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>Subtotal ({cartItems.length} items)</span>
-          <span>${subtotal.toFixed(2)}</span>
+          <span>{formatPrice(subtotal)}</span>
         </div>
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>Shipping</span>
@@ -170,7 +171,7 @@ export default function Cart() {
         <Separator />
         <div className="flex justify-between text-lg font-bold">
           <span>Total</span>
-          <span data-testid="text-total">${subtotal.toFixed(2)}</span>
+          <span data-testid="text-total">{formatPrice(subtotal)}</span>
         </div>
       </div>
 

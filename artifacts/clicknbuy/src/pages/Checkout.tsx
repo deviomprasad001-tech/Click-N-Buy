@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { formatPrice } from "@/lib/currency";
 
 export default function Checkout() {
   const [, setLocation] = useLocation();
@@ -109,13 +110,13 @@ export default function Checkout() {
           {cartItems.map((item) => (
             <div key={item.id} className="flex justify-between text-sm" data-testid={`row-checkout-${item.id}`}>
               <span className="text-muted-foreground">{item.product.name} x{item.quantity}</span>
-              <span className="font-medium">${(item.product.price * item.quantity).toFixed(2)}</span>
+              <span className="font-medium">{formatPrice(item.product.price * item.quantity)}</span>
             </div>
           ))}
           <Separator className="my-2" />
           <div className="flex justify-between font-bold">
             <span>Total</span>
-            <span className="text-primary" data-testid="text-checkout-total">${subtotal.toFixed(2)}</span>
+            <span className="text-primary" data-testid="text-checkout-total">{formatPrice(subtotal)}</span>
           </div>
         </div>
       </div>
