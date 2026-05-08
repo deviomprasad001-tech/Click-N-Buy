@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "pNxm-cSSB-8IMaUWaDk8x"
+uri = "file://clicknbuy-app.tar.gz"
+type = "unspecified"
+title = "ClickNBuy — Full Application (tar.gz)"
